@@ -1,22 +1,29 @@
----
-const tiles = Array.from({ length: 48 }, (_, i) => {
-  const col = i % 12;
-  const row = Math.floor(i / 12);
-  return col < 4 ? 'filled' : col >= 7 && col <= 10 && (row === 0 || row === 3 || col === 7 || col === 10) ? 'outlined' : '';
-});
----
-<figure class="voxel-scene" data-bit-scene aria-label="Interpretación del símbolo de 1Bit con cubos pixelados">
+<figure id="cubit" class="voxel-scene" data-bit-scene data-model="cubit" aria-label="Visor 3D de 1Bit">
   <div class="voxel-stage" data-bit-stage>
-    <div class="voxel-fallback" data-bit-fallback aria-hidden="true">
-      <div>{tiles.map((tile) => <i class={tile}></i>)}</div>
+    <div class="voxel-fallback" data-bit-fallback>
+      <img src="/brand/cubit.webp" alt="Cubit, mascota cúbica negra con ojos, patas y punta de cola naranjas" width="503" height="471" />
     </div>
     <canvas class="voxel-canvas" data-bit-canvas aria-hidden="true" hidden></canvas>
     <i class="scene-corner corner-left" aria-hidden="true"></i>
     <i class="scene-corner corner-right" aria-hidden="true"></i>
   </div>
   <figcaption class="voxel-caption">
-    <span class="voxel-label"><i aria-hidden="true"></i> Escena 3D</span>
-    <button class="voxel-toggle" type="button" data-bit-toggle hidden>Pausar animación</button>
+    <div class="voxel-bar">
+      <span class="voxel-label"><i aria-hidden="true"></i><span data-bit-description>Cubit, mascota de 1Bit</span></span>
+      <button class="voxel-toggle" type="button" data-bit-toggle hidden>Pausar animación</button>
+    </div>
+    <div class="voxel-options" data-bit-controls hidden>
+      <div class="voxel-switch" role="group" aria-label="Figura en el visor">
+        <button type="button" data-bit-model="cubit" aria-pressed="true">Cubit</button>
+        <button type="button" data-bit-model="symbol" aria-pressed="false">Símbolo</button>
+      </div>
+      <div class="voxel-views" data-bit-views role="group" aria-label="Ángulo de Cubit">
+        <button type="button" data-bit-angle="isometric" aria-pressed="true">Isométrica</button>
+        <button type="button" data-bit-angle="front" aria-pressed="false">Frente</button>
+        <button type="button" data-bit-angle="side" aria-pressed="false">Lateral</button>
+        <button type="button" data-bit-angle="back" aria-pressed="false">Trasera</button>
+      </div>
+    </div>
   </figcaption>
 </figure>
 

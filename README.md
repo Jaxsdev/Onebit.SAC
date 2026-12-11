@@ -15,7 +15,7 @@
 | Área | Contenido |
 | --- | --- |
 | Sitio público | Presentación de 1Bit, servicios, catálogo filtrable y fichas de proyecto. |
-| Experiencia visual | Portada con cubos 3D dibujados en Canvas, acento naranja y controles de movimiento. |
+| Experiencia visual | Visor 3D de Cubit y del símbolo de 1Bit, acento naranja y controles de movimiento. |
 | Panel privado | Creación y edición de casos, carga de portadas, borradores y publicaciones. |
 | Contacto | Formulario con bandeja de consultas en el panel. |
 | Datos | SQLite guarda los proyectos, las imágenes y las consultas. |
@@ -25,6 +25,8 @@
 Capturas de la aplicación en ejecución. Los proyectos que aparecen como «Caso conceptual» son demostraciones.
 
 ![Portada del sitio de 1Bit en escritorio](docs/capturas/portada.webp)
+
+![Cubit en vistas isométrica, frontal, lateral y trasera](docs/capturas/cubit.webp)
 
 <details>
 <summary>Ver catálogo, ficha, servicios y versión móvil</summary>

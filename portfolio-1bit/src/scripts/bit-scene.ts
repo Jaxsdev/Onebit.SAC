@@ -1,8 +1,9 @@
-type Point = [number, number, number];
+import { createCubitRenderer } from './cubit-renderer';
+import { project, rotate, type Point, type View } from './scene-geometry';
+
 type ScreenPoint = [number, number, number];
 type Block = { position: Point; palette: string[]; border: string };
 type Face = { points: Point[]; normal: Point; side: number };
-type View = { yaw: number; pitch: number; width: number; height: number; scale: number };
 
 const edges: Face[] = [
   { points: [[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]], normal: [0,0,1], side: 0 },
@@ -35,37 +36,18 @@ function sculpture(): Block[] {
 
 const blocks = sculpture();
 
-function rotate([x, y, z]: Point, { yaw, pitch }: View): Point {
-  const depth = -x * Math.sin(yaw) + z * Math.cos(yaw);
-  return [
-    x * Math.cos(yaw) + z * Math.sin(yaw),
-    y * Math.cos(pitch) - depth * Math.sin(pitch),
-    y * Math.sin(pitch) + depth * Math.cos(pitch),
-  ];
-}
-
-function project(point: Point, view: View): ScreenPoint {
-  const [x, y, z] = rotate(point, view);
-  const perspective = 1 + z * .025;
-  return [
-    Math.round(view.width * .5 + x * view.scale * perspective),
-    Math.round(view.height * .47 - y * view.scale * perspective),
-    z,
-  ];
-}
-
 function polygon(ctx: CanvasRenderingContext2D, points: ScreenPoint[]) {
   ctx.beginPath();
   points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
   ctx.closePath();
 }
 
-function drawFloor(ctx: CanvasRenderingContext2D, view: View) {
+function drawFloor(ctx: CanvasRenderingContext2D, view: View, height: number) {
   const size = 8;
   for (let i = -size; i <= size; i++) {
     const endPairs: [Point, Point][] = [
-      [[i, -2.48, -7], [i, -2.48, 7]],
-      [[-size, -2.48, i], [size, -2.48, i]],
+      [[i, height, -7], [i, height, 7]],
+      [[-size, height, i], [size, height, i]],
     ];
     ctx.strokeStyle = i === 0 ? '#67321f' : '#2a2422';
     for (const [start, end] of endPairs) {
@@ -78,7 +60,7 @@ function drawFloor(ctx: CanvasRenderingContext2D, view: View) {
   }
 }
 
-function drawScene(ctx: CanvasRenderingContext2D, view: View, time: number) {
+function drawBackdrop(ctx: CanvasRenderingContext2D, view: View, time: number, floorHeight: number) {
   ctx.clearRect(0, 0, view.width, view.height);
   const glow = ctx.createRadialGradient(view.width*.35, view.height*.49, 9, view.width*.39, view.height*.54, view.width*.47);
   glow.addColorStop(0, '#ff5b2824');
@@ -86,7 +68,7 @@ function drawScene(ctx: CanvasRenderingContext2D, view: View, time: number) {
   glow.addColorStop(1, '#ff5b2800');
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, view.width, view.height);
-  drawFloor(ctx, view);
+  drawFloor(ctx, view, floorHeight);
 
   for (let i = 0; i < 24; i++) {
     const x = ((i * 37 + 19) % 97) / 97 * view.width;
@@ -96,7 +78,9 @@ function drawScene(ctx: CanvasRenderingContext2D, view: View, time: number) {
     ctx.fillRect(Math.round(x), Math.round(y), i % 5 === 0 ? 3 : 2, i % 5 === 0 ? 3 : 2);
   }
   ctx.globalAlpha = 1;
+}
 
+function drawSymbol(ctx: CanvasRenderingContext2D, view: View, time: number) {
   const faces: { points: ScreenPoint[]; z: number; fill: string; border: string }[] = [];
   const hover = Math.sin(time * 1.25) * .115;
   for (const block of blocks) {
@@ -119,45 +103,84 @@ function drawScene(ctx: CanvasRenderingContext2D, view: View, time: number) {
   }
 }
 
+type Model = 'cubit' | 'symbol';
+type Angle = 'isometric' | 'front' | 'side' | 'back';
+
+const angles: Record<Angle, { yaw: number; pitch: number }> = {
+  isometric: { yaw: -.94, pitch: .39 },
+  front: { yaw: 0, pitch: 0 },
+  side: { yaw: -Math.PI / 2, pitch: 0 },
+  back: { yaw: -Math.PI, pitch: 0 },
+};
+
 export function mountBitScene(figure: HTMLElement) {
   const stage = figure.querySelector<HTMLElement>('[data-bit-stage]');
   const canvas = figure.querySelector<HTMLCanvasElement>('[data-bit-canvas]');
   const button = figure.querySelector<HTMLButtonElement>('[data-bit-toggle]');
   const fallback = figure.querySelector<HTMLElement>('[data-bit-fallback]');
+  const controls = figure.querySelector<HTMLElement>('[data-bit-controls]');
+  const views = figure.querySelector<HTMLElement>('[data-bit-views]');
+  const description = figure.querySelector<HTMLElement>('[data-bit-description]');
   const context = canvas?.getContext('2d');
-  if (!stage || !canvas || !context || !button || !fallback) return;
+  if (!stage || !canvas || !context || !button || !fallback || !controls || !views || !description) return;
   const surface = stage, drawing = canvas, ctx = context, toggle = button;
+  const angleControls = views, modelDescription = description;
+  const modelButtons = Array.from(controls.querySelectorAll<HTMLButtonElement>('[data-bit-model]'));
+  const angleButtons = Array.from(controls.querySelectorAll<HTMLButtonElement>('[data-bit-angle]'));
+  const drawCubit = createCubitRenderer();
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let model: Model = 'cubit';
+  let angle: Angle = 'isometric';
   let manual: boolean | undefined;
   let visible = true;
   let frame = 0;
   let last = 0;
   let time = 0;
+  let pose = { ...angles.isometric };
   let pointer = { x: 0, y: 0 };
-  let eased = { x: 0, y: 0 };
 
   function running() { return manual ?? !motion.matches; }
+
+  function targetPose() {
+    if (model === 'symbol') {
+      return {
+        yaw: -.32 + Math.sin(time * .47) * .35 + pointer.x * .33,
+        pitch: -.33 + Math.sin(time * .5) * .045 + pointer.y * .18,
+      };
+    }
+    const base = angles[angle];
+    if (angle !== 'isometric' || !running()) return base;
+    return {
+      yaw: base.yaw + Math.sin(time * .65) * .115 + pointer.x * .29,
+      pitch: base.pitch + Math.sin(time * .57) * .025 + pointer.y * .125,
+    };
+  }
 
   function paint() {
     const { width, height } = drawing;
     if (!width || !height) return;
-    drawScene(ctx, {
-      width, height, scale: Math.min(width / 12.45, height / 7.6),
-      yaw: -.32 + Math.sin(time * .47)*.35 + eased.x*.33,
-      pitch: -.33 + Math.sin(time * .5)*.045 + eased.y*.18,
-    }, time);
+    const cubit = model === 'cubit';
+    const view = {
+      width, height, ...pose,
+      scale: cubit ? Math.min(width / 7.8, height / 6.65) : Math.min(width / 12.45, height / 7.6),
+    };
+    drawBackdrop(ctx, view, time, cubit ? -2.31 : -2.48);
+    if (cubit) drawCubit(ctx, view, time, running());
+    else drawSymbol(ctx, view, time);
   }
 
   function tick(stamp: number) {
     frame = 0;
     if (!running() || !visible || document.hidden) return;
     if (!last) last = stamp;
-    if (stamp - last >= 27) {
+    if (stamp - last >= 30) {
       time += Math.min(stamp - last, 55) / 1000;
       last = stamp;
-      eased.x += (pointer.x - eased.x) * .09;
-      eased.y += (pointer.y - eased.y) * .09;
+      const target = targetPose();
+      const dyaw = target.yaw - pose.yaw;
+      pose.yaw += Math.atan2(Math.sin(dyaw), Math.cos(dyaw)) * .2;
+      pose.pitch += (target.pitch - pose.pitch) * .2;
       paint();
     }
     frame = requestAnimationFrame(tick);
@@ -184,20 +207,46 @@ export function mountBitScene(figure: HTMLElement) {
     paint();
   }
 
+  function selectModel(next: Model) {
+    model = next;
+    pointer = { x: 0, y: 0 };
+    figure.dataset.model = next;
+    angleControls.hidden = next !== 'cubit';
+    modelDescription.textContent = next === 'cubit' ? 'Cubit, mascota de 1Bit' : 'Símbolo de 1Bit';
+    modelButtons.forEach((control) => control.setAttribute('aria-pressed', String(control.dataset.bitModel === model)));
+    pose = { ...targetPose() };
+    paint();
+  }
+
   fallback.hidden = true;
   drawing.hidden = false;
   toggle.hidden = false;
+  controls.hidden = false;
   resize();
   new ResizeObserver(resize).observe(surface);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(surface);
   surface.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch' || !running()) return;
+    if (event.pointerType === 'touch' || !running() || (model === 'cubit' && angle !== 'isometric')) return;
     const box = surface.getBoundingClientRect();
     pointer = { x: (event.clientX - box.left) / box.width * 2 - 1, y: (event.clientY - box.top) / box.height * 2 - 1 };
   });
   surface.addEventListener('pointerleave', () => { pointer = { x: 0, y: 0 }; });
-  toggle.addEventListener('click', () => { manual = !running(); sync(); });
-  motion.addEventListener('change', () => { manual = undefined; sync(); });
+  modelButtons.forEach((control) => control.addEventListener('click', () => selectModel(control.dataset.bitModel === 'symbol' ? 'symbol' : 'cubit')));
+  angleButtons.forEach((control) => control.addEventListener('click', () => {
+    angle = control.dataset.bitAngle as Angle;
+    pointer = { x: 0, y: 0 };
+    angleButtons.forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.bitAngle === angle)));
+    if (!running()) {
+      pose = { ...targetPose() };
+      paint();
+    }
+  }));
+  toggle.addEventListener('click', () => { manual = !running(); sync(); paint(); });
+  motion.addEventListener('change', () => {
+    manual = undefined;
+    if (!running()) { pointer = { x: 0, y: 0 }; pose = { ...targetPose() }; paint(); }
+    sync();
+  });
   document.addEventListener('visibilitychange', sync);
   sync();
 }
