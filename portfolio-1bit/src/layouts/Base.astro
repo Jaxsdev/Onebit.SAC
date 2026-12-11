@@ -1,7 +1,10 @@
 ---
 import '../styles/site.css';
+import { publicOrigin } from '../lib/public-origin';
 const { title = '1Bit — Desarrollo de software a medida', description = 'Desarrollo de software, tiendas virtuales, automatización e IA integrada para mypes y pymes.', admin = false } = Astro.props;
 const path = Astro.url.pathname;
+const origin = publicOrigin();
+const canonical = origin && !admin && Astro.response.status < 400 ? new URL(path, origin).href : undefined;
 const year = new Date().getFullYear();
 ---
 <!doctype html>
@@ -14,6 +17,7 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {canonical && <><link rel="canonical" href={canonical} /><meta property="og:url" content={canonical} /></>}
     {admin && <meta name="robots" content="noindex,nofollow" />}
     <title>{title}</title>
     <link rel="icon" href="/brand/simbolo.svg" type="image/svg+xml" />

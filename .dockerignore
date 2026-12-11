@@ -1,0 +1,12 @@
+*
+!Dockerfile
+!portfolio-1bit/
+portfolio-1bit/*
+!portfolio-1bit/package.json
+!portfolio-1bit/package-lock.json
+!portfolio-1bit/astro.config.mjs
+!portfolio-1bit/tsconfig.json
+!portfolio-1bit/public/
+!portfolio-1bit/public/**
+!portfolio-1bit/src/
+!portfolio-1bit/src/**

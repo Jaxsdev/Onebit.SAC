@@ -30,6 +30,10 @@ function db() {
   return opened;
 }
 
+export function storageAvailable() {
+  db().prepare('SELECT 1').get();
+}
+
 const projectColumns = 'id, slug, title, category, summary, challenge, solution, outcome, technologies, image_alt imageAlt, state, updated, image IS NOT NULL hasImage';
 type ProjectRow = Project & { hasImage: number };
 function toProject(row: ProjectRow): Project {

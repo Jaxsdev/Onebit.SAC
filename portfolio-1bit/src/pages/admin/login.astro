@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { publicOrigin } from '../../lib/public-origin';
 import { canAttempt, configured, correctPassword, formWithin, openSession, sameOrigin, signedIn } from '../../lib/security';
 Astro.response.headers.set('Cache-Control', 'no-store');
 if (signedIn(Astro.cookies)) return Astro.redirect('/admin');
@@ -13,7 +14,7 @@ if (Astro.request.method === 'POST') {
     try {
       const fields = await formWithin(Astro.request, 2500);
       if (correctPassword(String(fields.get('password') || ''))) {
-        openSession(Astro.cookies, Astro.url.protocol === 'https:');
+        openSession(Astro.cookies, Boolean(publicOrigin()) || Astro.url.protocol === 'https:');
         return Astro.redirect('/admin', 303);
       }
       Astro.response.status = 401;

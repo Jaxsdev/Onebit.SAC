@@ -1,0 +1,19 @@
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-}
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Configura ADMIN_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET:?Configura SESSION_SECRET}
+      SITE_URL: ${SITE_URL:-}
+    ports:
+      - "127.0.0.1:${HOST_PORT:-4321}:4321"
+    volumes:
+      - onebit-data:/data
+    init: true
+    restart: unless-stopped
+
+volumes:
+  onebit-data:

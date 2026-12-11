@@ -1,5 +1,6 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { AstroCookies } from 'astro';
+import { publicOrigin } from './public-origin';
 
 const cookieName = 'onebit_session';
 const sessionAge = 8 * 60 * 60;
@@ -40,7 +41,7 @@ export function closeSession(cookies: AstroCookies) {
 
 export function sameOrigin(request: Request) {
   const origin = request.headers.get('origin');
-  return origin !== null && origin === new URL(request.url).origin;
+  return origin !== null && origin === (publicOrigin() || new URL(request.url).origin);
 }
 
 export async function formWithin(request: Request, limit: number) {
