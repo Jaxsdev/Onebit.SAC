@@ -1,0 +1,90 @@
+---
+const cards = [
+  {
+    type: 'CRM',
+    title: 'Vende con mejor seguimiento',
+    perks: [
+      ['Clientes en un solo lugar', 'Consulta contactos, historial y conversaciones.'],
+      ['Oportunidades claras', 'Identifica qué negocios requieren atención.'],
+      ['Seguimiento a tiempo', 'Asigna tareas y próximas acciones a tu equipo.'],
+    ],
+  },
+  {
+    type: 'Tienda virtual',
+    title: 'Vende online con más control',
+    perks: [
+      ['Tu catálogo siempre disponible', 'Tus clientes pueden consultar y comprar en línea.'],
+      ['Pedidos organizados', 'Revisa el estado de cada compra en un solo lugar.'],
+      ['Pagos y envíos conectados', 'Gestiona el cobro y la entrega con menos pasos.'],
+    ],
+  },
+  {
+    type: 'Automatizaciones',
+    title: 'Recupera tiempo para tu equipo',
+    perks: [
+      ['Menos registros duplicados', 'Conecta aplicaciones para evitar la doble carga.'],
+      ['Avisos en el momento adecuado', 'Mantén al equipo al tanto de cambios y pendientes.'],
+      ['Aprobaciones más claras', 'Define responsables y conserva el historial.'],
+    ],
+  },
+  {
+    type: 'ERP',
+    title: 'Gestiona tu operación en un lugar',
+    perks: [
+      ['Stock y ventas conectados', 'Consulta el inventario mientras gestionas pedidos.'],
+      ['Compras con más contexto', 'Planifica reposiciones con datos de tu operación.'],
+      ['Reportes que puedes consultar', 'Revisa indicadores sin reunir planillas cada vez.'],
+    ],
+  },
+  {
+    type: 'IA integrada',
+    title: 'Encuentra respuestas más rápido',
+    perks: [
+      ['Consulta tu documentación', 'Da acceso a guías y políticas internas autorizadas.'],
+      ['Solicitudes mejor organizadas', 'Clasifica entradas para enviarlas al equipo indicado.'],
+      ['Revisión humana cuando importa', 'Deriva las excepciones a quien pueda resolverlas.'],
+    ],
+  },
+  {
+    type: 'Integraciones',
+    title: 'Haz que tus sistemas trabajen juntos',
+    perks: [
+      ['Datos que viajan entre herramientas', 'Sincroniza pedidos, clientes e inventario.'],
+      ['Una fuente para cada dato', 'Define de dónde sale la información actualizada.'],
+      ['Problemas más fáciles de detectar', 'Revisa qué sincronizaciones necesitan atención.'],
+    ],
+  },
+];
+const icons = ['square','outline','check'];
+---
+<section class="benefit-deck" data-benefit-deck aria-labelledby="benefit-heading">
+  <h2 id="benefit-heading" class="benefit-sr">Beneficios para tu empresa</h2>
+  <p id="benefit-help" class="benefit-sr" data-benefit-help hidden>Usa las flechas para cambiar de tarjeta y el espacio para pausar o reanudar la rotación.</p>
+  <div class="benefit-stack" data-benefit-stack tabindex="0" role="group" aria-label="Tarjetas de beneficios">
+    {cards.map((card) => (
+      <article class="benefit-card" data-benefit-card data-title={`${card.type}: ${card.title}`}>
+        <header class="benefit-card-head">
+          <p class="eyebrow"><span aria-hidden="true"></span>{card.type}</p>
+          <h3>{card.title}</h3>
+        </header>
+        <ul class="benefit-perks">
+          {card.perks.map(([name, detail], index) => (
+            <li>
+              <i class={`benefit-icon benefit-icon-${icons[index]}`} aria-hidden="true"></i>
+              <div><strong>{name}</strong><p>{detail}</p></div>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+  <div class="benefit-progress" aria-hidden="true" data-benefit-progress hidden><span></span></div>
+  <ul class="benefit-sr" data-benefit-summary hidden>
+    {cards.map((card) => <li>{card.type}: {card.title}<ul>{card.perks.map(([name, detail]) => <li>{name}. {detail}</li>)}</ul></li>)}
+  </ul>
+  <p class="benefit-sr" role="status" data-benefit-status></p>
+</section>
+
+<script>
+  import '../scripts/benefit-deck';
+</script>

@@ -8,14 +8,14 @@
 
 [Ver capturas](#capturas) · [Ejecutar en local](#ejecutar-en-local) · [Guía de despliegue](docs/despliegue.md) · [Identidad de marca](docs/marca/README.md)
 
-![Recorrido de la portada, el saludo de Cubit y la simulación de un pedido](docs/capturas/recorrido.gif)
+![Recorrido de las tarjetas de beneficios de 1Bit](docs/capturas/recorrido.gif)
 
 ## Qué incluye
 
 | Área | Contenido |
 | --- | --- |
 | Sitio público | Presentación de 1Bit, servicios, catálogo filtrable y fichas de proyecto. |
-| Experiencia visual | Simulación de un pedido y mascota 3D interactiva. Cubit camina por la portada y saluda cuando lo seleccionas. |
+| Experiencia visual | Tarjetas de beneficios que rotan automáticamente y mascota 3D interactiva. Cubit camina por la portada y saluda cuando lo seleccionas. |
 | Panel privado | Creación y edición de casos, carga de portadas, borradores y publicaciones. |
 | Contacto | Formulario con bandeja de consultas en el panel. |
 | Datos | SQLite guarda los proyectos, las imágenes y las consultas. |
