@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import BitArtwork from '../components/BitArtwork.astro';
-import CubitWalk from '../components/CubitWalk.astro';
+import Services from '../components/Services.astro';
 import BenefitDeck from '../components/BenefitDeck.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { publicProjects } from '../lib/db';
-import { services } from '../lib/content';
 const projects = publicProjects().slice(0, 3);
 const process = [
   ['Entendemos tu operación', 'Revisamos qué tareas dan más trabajo, qué herramientas usas y qué resultado necesitas.'],
@@ -23,28 +21,16 @@ const process = [
         <div class="actions"><a class="button brand-cta" href="/proyectos">Ver proyectos</a><a class="button outline-dark" href="/contacto">Cuéntanos tu idea</a></div>
       </div>
       <BenefitDeck />
-      <CubitWalk />
     </div>
   </section>
   <section class="section shell" id="proyectos">
     <div class="section-head" data-reveal><div><p class="eyebrow">Portafolio</p><h2>Proyectos seleccionados</h2></div><a class="text-link" href="/proyectos">Ver todos los proyectos</a></div>
     <div class="projects-grid">{projects.map((project) => <ProjectCard project={project} />)}</div>
   </section>
-  <section class="section gray" id="servicios">
-    <div class="shell service-layout">
-      <div class="service-intro" data-reveal><p class="eyebrow">Servicios</p><h2>Lo que podemos construir contigo</h2><p>Elegimos la tecnología según el proceso que necesitas mejorar, el alcance de tu equipo y la forma en que quieres crecer.</p><a href="/contacto" class="button">Conversemos</a></div>
-      <div class="service-list">{services.map((service) => <article id={service.id} data-reveal><h3>{service.title}</h3><p>{service.detail}</p><p class="service-examples">{service.examples}</p></article>)}</div>
-    </div>
-  </section>
+  <Services />
   <section class="section shell about" id="empresa">
-    <div class="about-intro" data-reveal><p class="eyebrow">Quiénes somos</p><h2>Somos 1Bit.</h2><p>Un estudio de desarrollo de software a medida para micro, pequeñas y medianas empresas. Diseñamos herramientas que se adapten a la operación de tu negocio y que tu equipo pueda usar y mantener.</p><a class="text-link cubit-link" href="#cubit">Conoce a Cubit, nuestra mascota</a></div>
+    <div class="about-intro" data-reveal><p class="eyebrow">Quiénes somos</p><h2>Somos 1Bit.</h2><p>Un estudio de desarrollo de software a medida para micro, pequeñas y medianas empresas. Diseñamos herramientas que se adapten a la operación de tu negocio y que tu equipo pueda usar y mantener.</p></div>
     <div class="about-process" data-reveal><h3>Cómo trabajamos</h3>{process.map(([name, description]) => <div><strong>{name}</strong><p>{description}</p></div>)}</div>
-  </section>
-  <section class="cubit-gallery dark" aria-labelledby="cubit-title">
-    <div class="shell cubit-gallery-inner">
-      <div><h2 id="cubit-title">Conoce a Cubit</h2><p>El compañero pixelado de 1Bit. Gira el modelo para explorar sus ojos naranjas, sus patas cortas y su cola escalonada.</p></div>
-      <BitArtwork />
-    </div>
   </section>
   <section class="cta dark"><div class="shell cta-inner"><div><p class="eyebrow">Hablemos</p><h2>¿Qué necesitas resolver?</h2></div><a class="button brand-cta" href="/contacto">Cuéntanos tu proyecto</a></div></section>
 </Base>

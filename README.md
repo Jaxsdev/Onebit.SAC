@@ -15,7 +15,7 @@
 | Área | Contenido |
 | --- | --- |
 | Sitio público | Presentación de 1Bit, servicios, catálogo filtrable y fichas de proyecto. |
-| Experiencia visual | Tarjetas de beneficios que rotan automáticamente y mascota 3D interactiva. Cubit camina por la portada y saluda cuando lo seleccionas. |
+| Experiencia visual | Tarjetas de beneficios que rotan automáticamente y una sección de servicios donde Cubit orienta con consejos breves. |
 | Panel privado | Creación y edición de casos, carga de portadas, borradores y publicaciones. |
 | Contacto | Formulario con bandeja de consultas en el panel. |
 | Datos | SQLite guarda los proyectos, las imágenes y las consultas. |
@@ -26,7 +26,7 @@ Capturas de la aplicación en ejecución. Los proyectos que aparecen como «Caso
 
 ![Portada del sitio de 1Bit en escritorio](docs/capturas/portada.webp)
 
-[Ver el saludo de Cubit](docs/capturas/saludo.webp) · [Ver el modelo desde cuatro ángulos](docs/capturas/cubit.webp)
+[Ver Servicios en móvil](docs/capturas/servicios-movil.webp) · [Ver los ángulos del modelo 3D de Cubit](docs/capturas/cubit.webp)
 
 <details>
 <summary>Ver catálogo, ficha, servicios y versión móvil</summary>

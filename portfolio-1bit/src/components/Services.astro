@@ -1,0 +1,45 @@
+---
+import { services } from '../lib/content';
+const tilePatterns: Record<string, string[]> = {
+  software: ['11111','10001','10101','10001','11111'],
+  ecommerce: ['01110','01010','11111','10001','11111'],
+  gestion: ['11111','10101','11111','10101','11111'],
+  automatizacion: ['00100','01100','11111','00110','00100'],
+  ia: ['00100','01110','11111','01110','00100'],
+  integraciones: ['11100','10100','11111','00101','00111'],
+};
+---
+<section class="section gray services" id="servicios" aria-labelledby="service-heading">
+  <div class="shell">
+    <header class="services-head">
+      <div class="service-intro" data-reveal>
+        <p class="eyebrow">Servicios</p>
+        <h2 id="service-heading">Soluciones para tu operación</h2>
+        <p>Desarrollamos software para mypes y pymes que quieren vender en línea, ordenar su gestión o reducir tareas manuales.</p>
+        <a class="button" href="/contacto">Hablemos de tu proyecto</a>
+      </div>
+      <aside class="services-cubit" aria-labelledby="services-cubit-title" data-reveal>
+        <img src="/brand/cubit-estatico.webp" alt="Cubit, la mascota pixelada de 1Bit" width="294" height="302" loading="lazy" />
+        <div class="services-cubit-note">
+          <h3 id="services-cubit-title">Cubit te orienta</h3>
+          <p><strong>Si se te escapan ventas,</strong> un CRM te ayuda a saber a quién contactar y cuándo.</p>
+          <p><strong>Si repites la misma tarea todos los días,</strong> podemos empezar por automatizarla.</p>
+        </div>
+      </aside>
+    </header>
+    <div class="services-grid">
+      {services.map((service) => (
+        <article class="service-card" id={service.id} data-reveal>
+          <div class="service-icon" aria-hidden="true">
+            {tilePatterns[service.id].join('').split('').map((tile) => <i class={tile === '1' ? 'filled' : undefined}></i>)}
+          </div>
+          <h3>{service.title}</h3>
+          <p>{service.detail}</p>
+          <ul aria-label="Aplicaciones habituales">
+            {service.examples.split(',').map((example) => <li>{example.trim()}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
