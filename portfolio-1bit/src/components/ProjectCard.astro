@@ -3,7 +3,7 @@ import ProjectVisual from './ProjectVisual.astro';
 import type { Project } from '../lib/content';
 const { project } = Astro.props as { project: Project };
 ---
-<article class="project-card">
+<article class="project-card" data-reveal>
   <a href={`/proyectos/${project.slug}`} class="visual-link" aria-label={`Ver ${project.title}`}><ProjectVisual project={project} /></a>
   <div class="project-meta"><span>{project.category}</span>{project.concept && <span class="concept">Caso conceptual</span>}</div>
   <h3><a href={`/proyectos/${project.slug}`}>{project.title}</a></h3>

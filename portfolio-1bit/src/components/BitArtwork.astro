@@ -1,13 +1,28 @@
 ---
-const dots = Array.from({ length: 420 }, (_, i) => {
-  const x = i % 21, y = Math.floor(i / 21);
-  const filled = x >= 2 && x <= 8 && y >= 6 && y <= 12;
-  const outline = x >= 11 && x <= 17 && y >= 6 && y <= 12 && ([11,17].includes(x) || [6,12].includes(y));
-  const trail = y > 8 && ((x * 7 + y * 11) % 17) < Math.max(1, y - 9);
-  return filled || outline ? 'on' : trail ? 'trail' : '';
+const tiles = Array.from({ length: 48 }, (_, i) => {
+  const col = i % 12;
+  const row = Math.floor(i / 12);
+  return col < 4 ? 'filled' : col >= 7 && col <= 10 && (row === 0 || row === 3 || col === 7 || col === 10) ? 'outlined' : '';
 });
 ---
-<div class="bit-art" aria-hidden="true">
-  <div class="art-frame frame-tl"></div><div class="art-frame frame-br"></div>
-  <div class="art-grid">{dots.map((tone) => <i class={tone}></i>)}</div>
-</div>
+<figure class="voxel-scene" data-bit-scene aria-label="Interpretación del símbolo de 1Bit con cubos pixelados">
+  <div class="voxel-stage" data-bit-stage>
+    <div class="voxel-fallback" data-bit-fallback aria-hidden="true">
+      <div>{tiles.map((tile) => <i class={tile}></i>)}</div>
+    </div>
+    <canvas class="voxel-canvas" data-bit-canvas aria-hidden="true" hidden></canvas>
+    <i class="scene-corner corner-left" aria-hidden="true"></i>
+    <i class="scene-corner corner-right" aria-hidden="true"></i>
+  </div>
+  <figcaption class="voxel-caption">
+    <span class="voxel-label"><i aria-hidden="true"></i> Escena 3D</span>
+    <button class="voxel-toggle" type="button" data-bit-toggle hidden>Pausar animación</button>
+  </figcaption>
+</figure>
+
+<script>
+  import { mountBitScene } from '../scripts/bit-scene';
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-bit-scene]')) {
+    mountBitScene(figure);
+  }
+</script>

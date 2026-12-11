@@ -15,6 +15,7 @@
 | Área | Contenido |
 | --- | --- |
 | Sitio público | Presentación de 1Bit, servicios, catálogo filtrable y fichas de proyecto. |
+| Experiencia visual | Portada con cubos 3D dibujados en Canvas, acento naranja y controles de movimiento. |
 | Panel privado | Creación y edición de casos, carga de portadas, borradores y publicaciones. |
 | Contacto | Formulario con bandeja de consultas en el panel. |
 | Datos | SQLite guarda los proyectos, las imágenes y las consultas. |

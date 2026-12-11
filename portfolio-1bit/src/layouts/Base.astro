@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import '../styles/retro.css';
 import { publicOrigin } from '../lib/public-origin';
 const { title = '1Bit — Desarrollo de software a medida', description = 'Desarrollo de software, tiendas virtuales, automatización e IA integrada para mypes y pymes.', admin = false } = Astro.props;
 const path = Astro.url.pathname;
@@ -47,5 +48,6 @@ const year = new Date().getFullYear();
         <div class="footer-end"><span>© {year} 1Bit</span><a href="/admin">Panel de proyectos</a></div>
       </div>
     </footer>
+    <script>import '../scripts/reveal';</script>
   </body>
 </html>
