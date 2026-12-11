@@ -1,0 +1,39 @@
+.hero-grid{grid-template-areas:"copy workflow" "walker walker";row-gap:1.45rem;min-height:0;padding-block:clamp(2.85rem,5vw,5rem) 1rem}
+.hero-copy{grid-area:copy}
+.workflow-demo{grid-area:workflow;width:100%;position:relative;isolation:isolate;overflow:hidden;background:#141211;border:1px solid #473328;box-shadow:8px 8px #070707;padding:clamp(1rem,2.6vw,2rem)}
+.workflow-demo::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 20px),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 20px);mask-image:radial-gradient(ellipse at 100% 0,#000,transparent 73%);pointer-events:none}
+.workflow-demo [hidden],.cubit-walk[hidden]{display:none}
+.workflow-head .eyebrow{display:flex;align-items:center;gap:.55rem;font-size:.72rem;margin-bottom:.58rem}
+.workflow-head .eyebrow span,.cubit-walk-label span{width:.43rem;height:.43rem;background:var(--accent);box-shadow:.18rem .18rem #ff602d46;flex:none}
+.workflow-head h2{font-size:clamp(1.75rem,3.05vw,2.9rem);letter-spacing:-.045em;max-width:15ch}
+.workflow-steps{list-style:none;position:relative;display:grid;gap:.56rem;margin:1.22rem 0;padding:0}
+.workflow-steps::before{content:"";position:absolute;inset:.9rem auto .9rem 1.4rem;border-left:1px dashed #ff602d65}
+.workflow-step{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;min-height:57px;padding:.55rem .65rem;background:#1e1b19;border:1px solid #44352d}
+.workflow-step strong{display:block;line-height:1.2;font-size:.96rem}
+.workflow-step p{color:#c3b9b3;font-size:.79rem;line-height:1.38;margin-top:.17rem}
+.workflow-icon{position:relative;width:1.43rem;height:1.43rem;display:grid;place-items:center;background:#32231a;border:1px solid #9f512f;flex:none}
+.workflow-icon::after{content:"";width:.5rem;height:.5rem;background:#ff602d;box-shadow:2px 2px #643221}
+.workflow-icon-scan::after{background:transparent;border:1px solid var(--accent);box-shadow:0 0 0 2px #ff602d24}
+.workflow-icon-out::after{width:.5rem;height:.33rem;transform:rotate(-43deg);border:solid var(--accent);border-width:0 0 2px 2px;background:transparent;box-shadow:none}
+.workflow-indicator{width:.36rem;height:.36rem;border:1px solid #746155;background:transparent}
+.workflow-step[data-state=done] .workflow-indicator,.workflow-step[data-state=active] .workflow-indicator{background:var(--accent);border-color:var(--accent)}
+.workflow-step[data-state=active]{border-color:var(--accent);background:#2f211a;box-shadow:3px 3px #ff602d42}
+.workflow-action{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;min-height:40px}
+.workflow-action p{font-family:var(--mono);font-size:.78rem;color:#e1c2b4}
+.workflow-action button[aria-disabled=true]{cursor:wait}
+.cubit-walk{grid-area:walker;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(.5rem,1.3vw,1.25rem);min-width:0}
+.cubit-walk-label{display:flex;align-items:center;gap:.45rem;color:#cecece;font:.78rem/1.3 var(--mono)}
+.cubit-walk-toggle{white-space:nowrap;min-height:2.2rem}
+.cubit-track{position:relative;height:100px;min-width:0;background:linear-gradient(transparent 77%,#ff602d1c 77%,transparent 98%)}
+.cubit-track::after{content:"";position:absolute;pointer-events:none;left:0;right:0;bottom:13px;border-bottom:1px dashed #b75c386e}
+.cubit-roamer{position:absolute;z-index:1;left:0;bottom:0;width:112px;height:100px}
+.cubit-character{display:block;position:relative;z-index:1;width:112px;height:100px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cubit-character canvas{width:100%;height:100%;display:block;image-rendering:pixelated;pointer-events:none}
+.cubit-character:hover canvas,.cubit-character:focus-visible canvas{filter:drop-shadow(0 0 4px #ff602d80)}
+.cubit-greeting{position:absolute;left:84px;bottom:66px;z-index:2;white-space:nowrap;padding:.28rem .52rem;border:1px solid var(--accent);background:#1d120d;box-shadow:3px 3px #000;color:#fff;font:.79rem/1.34 var(--mono);pointer-events:none}
+.cubit-greeting:empty{display:none}
+.cubit-gallery-inner{padding-block:clamp(2.5rem,7vw,5.5rem);display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:clamp(2rem,6vw,6rem)}
+.cubit-gallery-inner p{max-width:44ch;margin-top:.8rem;color:#ccc}
+@media(prefers-reduced-motion:no-preference){.workflow-step{transition:background .25s,border-color .25s,box-shadow .25s}.workflow-demo{animation:bit-enter .78s .08s ease-out both}}
+@media(max-width:790px){.hero-grid{grid-template-areas:"copy" "walker" "workflow";row-gap:1.2rem;padding-bottom:2.7rem}.workflow-demo{max-width:570px}.cubit-gallery-inner{grid-template-columns:1fr}.cubit-gallery .voxel-scene{justify-self:start}}
+@media(max-width:555px){.cubit-walk{grid-template-columns:1fr auto;gap:.16rem .5rem}.cubit-track{grid-column:1/-1;grid-row:2}.cubit-walk-toggle{grid-column:2;grid-row:1}.cubit-walk-label{font-size:.74rem}.workflow-demo{padding:1rem}.workflow-head h2{font-size:1.95rem}}

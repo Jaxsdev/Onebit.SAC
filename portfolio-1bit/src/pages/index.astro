@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import BitArtwork from '../components/BitArtwork.astro';
+import CubitWalk from '../components/CubitWalk.astro';
+import WorkflowDemo from '../components/WorkflowDemo.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { publicProjects } from '../lib/db';
 import { services } from '../lib/content';
@@ -20,7 +22,8 @@ const process = [
         <p class="hero-summary">Diseñamos y desarrollamos soluciones para mypes y pymes: aplicaciones, tiendas virtuales, sistemas de gestión, automatización e inteligencia artificial integrada.</p>
         <div class="actions"><a class="button brand-cta" href="/proyectos">Ver proyectos</a><a class="button outline-dark" href="/contacto">Cuéntanos tu idea</a></div>
       </div>
-      <BitArtwork />
+      <WorkflowDemo />
+      <CubitWalk />
     </div>
   </section>
   <section class="section shell" id="proyectos">
@@ -36,6 +39,12 @@ const process = [
   <section class="section shell about" id="empresa">
     <div class="about-intro" data-reveal><p class="eyebrow">Quiénes somos</p><h2>Somos 1Bit.</h2><p>Un estudio de desarrollo de software a medida para micro, pequeñas y medianas empresas. Diseñamos herramientas que se adapten a la operación de tu negocio y que tu equipo pueda usar y mantener.</p><a class="text-link cubit-link" href="#cubit">Conoce a Cubit, nuestra mascota</a></div>
     <div class="about-process" data-reveal><h3>Cómo trabajamos</h3>{process.map(([name, description]) => <div><strong>{name}</strong><p>{description}</p></div>)}</div>
+  </section>
+  <section class="cubit-gallery dark" aria-labelledby="cubit-title">
+    <div class="shell cubit-gallery-inner">
+      <div><h2 id="cubit-title">Conoce a Cubit</h2><p>El compañero pixelado de 1Bit. Gira el modelo para explorar sus ojos naranjas, sus patas cortas y su cola escalonada.</p></div>
+      <BitArtwork />
+    </div>
   </section>
   <section class="cta dark"><div class="shell cta-inner"><div><p class="eyebrow">Hablemos</p><h2>¿Qué necesitas resolver?</h2></div><a class="button brand-cta" href="/contacto">Cuéntanos tu proyecto</a></div></section>
 </Base>

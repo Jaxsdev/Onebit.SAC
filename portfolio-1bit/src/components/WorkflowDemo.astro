@@ -1,0 +1,29 @@
+---
+const steps = [
+  { title: 'Pedido recibido', detail: 'La tienda registra la solicitud.', icon: 'in' },
+  { title: 'Stock verificado', detail: 'El sistema comprueba la disponibilidad.', icon: 'scan' },
+  { title: 'Listo para preparar', detail: 'El equipo recibe el pedido con prioridad y estado.', icon: 'out' },
+];
+---
+<section class="workflow-demo" data-workflow aria-labelledby="workflow-title">
+  <header class="workflow-head">
+    <p class="eyebrow"><span aria-hidden="true"></span> Ejemplo de automatización</p>
+    <h2 id="workflow-title">Del pedido a la preparación</h2>
+  </header>
+  <ol class="workflow-steps">
+    {steps.map((step) => (
+      <li class="workflow-step" data-workflow-step>
+        <i class={`workflow-icon workflow-icon-${step.icon}`} aria-hidden="true"></i>
+        <div><strong>{step.title}</strong><p>{step.detail}</p></div>
+        <span class="workflow-indicator" aria-hidden="true"></span>
+      </li>
+    ))}
+  </ol>
+  <div class="workflow-action" data-workflow-controls hidden>
+    <button type="button" class="button small outline-dark" data-workflow-run>Simular flujo</button>
+    <p role="status" data-workflow-status></p>
+  </div>
+</section>
+<script>
+  import '../scripts/workflow-demo';
+</script>

@@ -8,14 +8,14 @@
 
 [Ver capturas](#capturas) · [Ejecutar en local](#ejecutar-en-local) · [Guía de despliegue](docs/despliegue.md) · [Identidad de marca](docs/marca/README.md)
 
-![Demostración animada de la portada, el catálogo y una ficha de 1Bit](docs/capturas/recorrido.gif)
+![Recorrido de la portada, el saludo de Cubit y la simulación de un pedido](docs/capturas/recorrido.gif)
 
 ## Qué incluye
 
 | Área | Contenido |
 | --- | --- |
 | Sitio público | Presentación de 1Bit, servicios, catálogo filtrable y fichas de proyecto. |
-| Experiencia visual | Visor 3D de Cubit y del símbolo de 1Bit, acento naranja y controles de movimiento. |
+| Experiencia visual | Simulación de un pedido y mascota 3D interactiva. Cubit camina por la portada y saluda cuando lo seleccionas. |
 | Panel privado | Creación y edición de casos, carga de portadas, borradores y publicaciones. |
 | Contacto | Formulario con bandeja de consultas en el panel. |
 | Datos | SQLite guarda los proyectos, las imágenes y las consultas. |
@@ -26,7 +26,7 @@ Capturas de la aplicación en ejecución. Los proyectos que aparecen como «Caso
 
 ![Portada del sitio de 1Bit en escritorio](docs/capturas/portada.webp)
 
-![Cubit en vistas isométrica, frontal, lateral y trasera](docs/capturas/cubit.webp)
+[Ver el saludo de Cubit](docs/capturas/saludo.webp) · [Ver el modelo desde cuatro ángulos](docs/capturas/cubit.webp)
 
 <details>
 <summary>Ver catálogo, ficha, servicios y versión móvil</summary>

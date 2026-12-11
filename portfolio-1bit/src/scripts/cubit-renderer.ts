@@ -1,4 +1,4 @@
-import { cubitBody, cubitEyes, type Color, type ModelFace } from './cubit-model';
+import { cubitBody, cubitEyes, cubitFeet, type Color, type ModelFace } from './cubit-model';
 import { project, rotate, type Point, type View } from './scene-geometry';
 
 function triangle(
@@ -32,6 +32,9 @@ function triangle(
   }
 }
 
+type CubitPose = { stride?: number; wave?: number };
+const ORIGIN: Point = [0,0,0];
+
 export function createCubitRenderer() {
   const layer = document.createElement('canvas');
   const context = layer.getContext('2d');
@@ -40,7 +43,7 @@ export function createCubitRenderer() {
   let image: ImageData | undefined;
   let depth: Float32Array;
 
-  return (target: CanvasRenderingContext2D, view: View, time: number, animated: boolean) => {
+  return (target: CanvasRenderingContext2D, view: View, time: number, animated: boolean, pose: CubitPose = {}) => {
     const factor = Math.min(1, 272 / view.width);
     const width = Math.max(1, Math.round(view.width * factor));
     const height = Math.max(1, Math.round(view.height * factor));
@@ -54,18 +57,24 @@ export function createCubitRenderer() {
     depth.fill(-Infinity);
     const camera = { ...view, width, height, scale: view.scale * factor };
     const blink = animated ? 1 - Math.max(0, 1 - Math.abs(time % 6.8 - 6.42) / .13) * .87 : 1;
-    const rise = animated ? Math.sin(time * 1.7) * .035 : 0;
+    const rise = pose.stride === undefined ? (animated ? Math.sin(time * 1.7) * .035 : 0) : Math.abs(Math.sin(pose.stride)) * .062;
 
-    function paint(face: ModelFace) {
+    function paint(face: ModelFace, offset: Point = ORIGIN) {
       if (rotate(face.normal, camera)[2] <= 0) return;
-      const projected = face.vertices.map(([x, y, z]) => project([x, y + rise, z], camera));
+      const projected = face.vertices.map(([x, y, z]) => project([x + offset[0], y + rise + offset[1], z + offset[2]], camera));
       for (let i = 1; i < projected.length - 1; i++) {
         triangle(projected[0], projected[i], projected[i + 1], face.color, image!, depth);
       }
     }
 
-    cubitBody.forEach(paint);
-    cubitEyes(blink).forEach(paint);
+    cubitBody.forEach((face) => paint(face));
+    cubitEyes(blink).forEach((face) => paint(face));
+    for (const foot of cubitFeet) {
+      const step = pose.stride === undefined ? 0 : Math.sin(pose.stride) * foot.diagonal;
+      const wave = foot.greeting ? pose.wave || 0 : 0;
+      const offset: Point = [wave * -.47, Math.max(0,step) * .24 + wave * .75, step * .28 + wave * .93];
+      foot.faces.forEach((face) => paint(face, offset));
+    }
     ctx.putImageData(image, 0, 0);
     target.save();
     target.imageSmoothingEnabled = false;

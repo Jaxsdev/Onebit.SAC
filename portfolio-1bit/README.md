@@ -26,6 +26,8 @@ Abre [localhost:4321](http://localhost:4321). Para entrar a [localhost:4321/admi
 | `src/styles/` | Sistema visual, estilos responsivos y acentos retro. |
 | `src/scripts/bit-scene.ts` | Visor 3D, vistas de Cubit, movimiento por puntero y pausa. |
 | `src/scripts/cubit-model.ts` | Geometría y colores de la mascota Cubit. |
+| `src/scripts/cubit-walk.ts` | Paseo, giro y saludo de Cubit en la portada. |
+| `src/components/WorkflowDemo.astro` | Demostración interactiva de un pedido. |
 
 El panel permite subir portadas PNG, JPG o WebP, guardar borradores, publicar, editar y retirar casos. El formulario de contacto guarda consultas en el panel. El equipo responde desde su propio correo.
 

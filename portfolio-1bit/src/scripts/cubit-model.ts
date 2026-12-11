@@ -85,12 +85,19 @@ for (const side of [-1, 1]) {
     ...box([x,2.12,.60], [.76,.88,.61], joint, .042),
     ...box([x,1.89,1.522], [.59,.51,.038], orange, .012),
   );
-  for (const z of [-1.22, 1.22]) {
-    const foot = side * 1.22;
-    cubitBody.push(...box([foot,-1.77,z], [.84,.41,.79], joint, .026));
-    cubitBody.push(...box([foot,-2.04,z], [.83,.48,.80], footOrange, .027));
-  }
 }
+
+export const cubitFeet = [-1, 1].flatMap((side) => [-1, 1].map((end) => {
+  const x = side * 1.22, z = end * 1.22;
+  return {
+    diagonal: side * end,
+    greeting: side === -1 && end === 1,
+    faces: [
+      ...box([x,-1.77,z], [.84,.41,.79], joint, .026),
+      ...box([x,-2.04,z], [.83,.48,.80], footOrange, .027),
+    ],
+  };
+}));
 
 export function cubitEyes(open: number): ModelFace[] {
   return [-.87, .87].flatMap((x) => box([x,-.035,2.007], [.59,1.11 * open,.102], eyeColors, .016));

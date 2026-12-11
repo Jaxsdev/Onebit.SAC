@@ -1,0 +1,17 @@
+<div class="cubit-walk" data-cubit-walk hidden>
+  <div class="cubit-walk-label"><span aria-hidden="true"></span> Saluda a Cubit</div>
+  <div class="cubit-track" data-cubit-track>
+    <div class="cubit-roamer" data-cubit-roamer>
+      <button class="cubit-character" type="button" data-cubit-greet aria-label="Saludar a Cubit">
+        <canvas width="112" height="100" aria-hidden="true" data-cubit-walker></canvas>
+      </button>
+      <p class="cubit-greeting" role="status" data-cubit-greeting></p>
+    </div>
+  </div>
+  <button type="button" class="cubit-walk-toggle voxel-toggle" data-cubit-walk-toggle>Pausar paseo</button>
+</div>
+
+<script>
+  import { mountCubitWalk } from '../scripts/cubit-walk';
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-cubit-walk]')) mountCubitWalk(figure);
+</script>
