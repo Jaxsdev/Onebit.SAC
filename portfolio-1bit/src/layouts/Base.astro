@@ -1,0 +1,47 @@
+---
+import '../styles/site.css';
+const { title = '1Bit — Desarrollo de software a medida', description = 'Desarrollo de software, tiendas virtuales, automatización e IA integrada para mypes y pymes.', admin = false } = Astro.props;
+const path = Astro.url.pathname;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {admin && <meta name="robots" content="noindex,nofollow" />}
+    <title>{title}</title>
+    <link rel="icon" href="/brand/simbolo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="top">
+      <div class="shell top-inner">
+        <a href="/" class="brand" aria-label="1Bit, inicio"><img src="/brand/logo-inverso.svg" alt="" width="118" height="34" /></a>
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <a href="/#servicios">Servicios</a>
+          <a href="/proyectos" aria-current={path.startsWith('/proyectos') ? 'page' : undefined}>Proyectos</a>
+          <a href="/#empresa">Empresa</a>
+        </nav>
+        <a class="button small top-contact" href="/contacto">Hablemos</a>
+        <details class="mobile-nav">
+          <summary>Menú</summary>
+          <nav aria-label="Navegación móvil"><a href="/#servicios">Servicios</a><a href="/proyectos">Proyectos</a><a href="/#empresa">Empresa</a><a href="/contacto">Contacto</a></nav>
+        </details>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="footer">
+      <div class="shell footer-grid">
+        <div><a class="brand" href="/" aria-label="1Bit, inicio"><img src="/brand/logo-inverso.svg" alt="" width="118" height="34" /></a><p>Ingeniería de software para empresas.</p></div>
+        <nav aria-label="Enlaces del pie"><a href="/#servicios">Servicios</a><a href="/proyectos">Proyectos</a><a href="/contacto">Contacto</a></nav>
+        <div class="footer-end"><span>© {year} 1Bit</span><a href="/admin">Panel de proyectos</a></div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { categories } from '../lib/content';
+import { saveInquiry } from '../lib/db';
+import { canAttempt, formWithin, sameOrigin } from '../lib/security';
+let error = '';
+let form: FormData | undefined;
+if (Astro.request.method === 'POST') {
+  if (!sameOrigin(Astro.request)) return new Response('Solicitud no permitida.', { status: 403 });
+  if (!canAttempt(`contact:${Astro.clientAddress}`, 6, 10 * 60_000)) {
+    Astro.response.status = 429;
+    error = 'Enviaste varias solicitudes. Inténtalo en unos minutos.';
+  } else {
+    try {
+      form = await formWithin(Astro.request, 24_000);
+      if (!form.get('website')) saveInquiry(form);
+      return Astro.redirect('/contacto?enviado=1', 303);
+    } catch (cause) {
+      Astro.response.status = 400;
+      error = cause instanceof Error && /^(Revisa|Escribe|El formato|El formulario)/.test(cause.message) ? cause.message : 'No pudimos registrar tu mensaje. Inténtalo otra vez.';
+    }
+  }
+}
+const value = (key: string) => String(form?.get(key) || '');
+const sent = Astro.url.searchParams.has('enviado');
+---
+<Base title="Contacto — 1Bit" description="Cuéntanos qué necesitas resolver con software, automatización o inteligencia artificial.">
+  <section class="shell contact-layout">
+    <div><p class="eyebrow">Contacto</p><h1>Cuéntanos tu proyecto</h1><p class="lead">Dinos cómo trabaja hoy tu equipo, qué quieres mejorar y qué herramientas usas. Con esa información podemos plantear un alcance inicial.</p></div>
+    {sent ? <div class="notice" role="status"><h2>Mensaje recibido</h2><p>Gracias por escribirnos. El equipo de 1Bit podrá responderte al correo que compartiste.</p><a class="text-link" href="/proyectos">Conocer los proyectos</a></div> :
+    <form method="post" class="form">
+      {error && <p class="notice error" role="alert">{error}</p>}
+      <div class="form-columns"><label>Nombre<input name="name" autocomplete="name" required minlength="2" maxlength="100" value={value('name')} /></label><label>Correo<input name="email" autocomplete="email" type="email" required maxlength="180" value={value('email')} /></label></div>
+      <div class="form-columns"><label>Empresa <span>(opcional)</span><input name="company" autocomplete="organization" maxlength="130" value={value('company')} /></label><label>Servicio<select name="service"><option value="">Aún no lo sé</option>{categories.map((category) => <option selected={value('service') === category}>{category}</option>)}</select></label></div>
+      <label>¿Qué necesitas resolver?<textarea name="message" rows="6" required minlength="15" maxlength="3000">{value('message')}</textarea></label>
+      <div class="form-trap" aria-hidden="true"><label>Sitio web<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <p class="field-help">Usaremos los datos del formulario para responder a tu consulta.</p>
+      <button class="button" type="submit">Enviar consulta</button>
+    </form>}
+  </section>
+</Base>

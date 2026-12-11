@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { canAttempt, configured, correctPassword, formWithin, openSession, sameOrigin, signedIn } from '../../lib/security';
+Astro.response.headers.set('Cache-Control', 'no-store');
+if (signedIn(Astro.cookies)) return Astro.redirect('/admin');
+let error = '';
+if (Astro.request.method === 'POST') {
+  if (!sameOrigin(Astro.request)) return new Response('Solicitud no permitida.', { status: 403 });
+  if (!canAttempt(`login:${Astro.clientAddress}`, 8, 15 * 60_000)) {
+    Astro.response.status = 429;
+    error = 'Demasiados intentos. Vuelve en unos minutos.';
+  } else {
+    try {
+      const fields = await formWithin(Astro.request, 2500);
+      if (correctPassword(String(fields.get('password') || ''))) {
+        openSession(Astro.cookies, Astro.url.protocol === 'https:');
+        return Astro.redirect('/admin', 303);
+      }
+      Astro.response.status = 401;
+      error = 'La contraseña no es correcta.';
+    } catch {
+      Astro.response.status = 400;
+      error = 'No pudimos leer la solicitud.';
+    }
+  }
+}
+---
+<Base title="Ingresar al panel — 1Bit" admin>
+  <section class="shell admin-login">
+    <p class="eyebrow">Administración</p><h1>Panel de proyectos</h1>
+    {configured() ? <form method="post" class="form">
+      {error && <p class="notice error" role="alert">{error}</p>}
+      <label>Contraseña<input name="password" type="password" autocomplete="current-password" required maxlength="200" /></label>
+      <button type="submit" class="button">Ingresar</button>
+    </form> : <p class="notice">El panel aún necesita una contraseña. Ejecuta <code>npm run setup</code> en la carpeta del proyecto y reinicia el servidor.</p>}
+  </section>
+</Base>

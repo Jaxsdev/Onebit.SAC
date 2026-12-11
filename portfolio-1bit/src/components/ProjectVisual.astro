@@ -1,0 +1,28 @@
+---
+import type { Project } from '../lib/content';
+const { project } = Astro.props as { project: Project };
+---
+{project.imageUrl ? (
+  <div class="project-visual uploaded"><img src={project.imageUrl} alt={project.imageAlt} loading="lazy" /></div>
+) : project.visual === 'stock' ? (
+  <div class="project-visual visual-stock" aria-hidden="true">
+    <div class="mock-window">
+      <div class="mock-top"><i></i><i></i><i></i><span>Inventario</span></div>
+      <div class="mock-body"><div class="mock-aside"><b>Stock</b><span></span><span></span><span></span></div><div class="mock-content"><strong>Movimiento de stock</strong><div class="mock-chart">{[27, 39, 34, 65, 53, 74, 67, 91, 77, 96].map((value) => <i style={`height:${value}%`}></i>)}</div><div class="mock-lines"><span></span><span></span></div></div></div>
+    </div>
+  </div>
+) : project.visual === 'store' ? (
+  <div class="project-visual visual-store" aria-hidden="true">
+    <div class="mock-window shop-window">
+      <div class="mock-top"><i></i><i></i><i></i><span>Tienda</span></div>
+      <div class="shop-head"><strong>Catálogo</strong><b></b></div>
+      <div class="shop-grid">{[1,2,3].map((shape) => <div><i class={`shape shape-${shape}`}></i><span></span><b></b></div>)}</div>
+    </div>
+  </div>
+) : project.visual === 'ai' ? (
+  <div class="project-visual visual-ai" aria-hidden="true">
+    <div class="mock-window ai-window"><div class="mock-top"><i></i><i></i><i></i><span>Asistente interno</span></div><div class="ai-query">¿Cómo registro una devolución?</div><div class="ai-answer"><i></i><div><span></span><span></span><span></span><small>Guía de operaciones</small></div></div></div>
+  </div>
+) : (
+  <div class="project-visual visual-generic" aria-hidden="true"><img src="/brand/simbolo.svg" alt="" /></div>
+)}

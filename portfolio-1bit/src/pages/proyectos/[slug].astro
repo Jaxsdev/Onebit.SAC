@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { publicProject } from '../../lib/db';
+const project = publicProject(Astro.params.slug || '');
+if (!project) Astro.response.status = 404;
+const technologies = project?.technologies.split(',').map((x) => x.trim()).filter(Boolean) || [];
+---
+<Base title={project ? `${project.title} — 1Bit` : 'Proyecto no encontrado — 1Bit'} description={project?.summary}>
+  {project ? <>
+    <section class="shell intro project-intro">
+      <a class="text-link" href="/proyectos">Todos los proyectos</a>
+      <p class="eyebrow">{project.category}{project.concept && ' / Caso conceptual'}</p>
+      <h1>{project.title}</h1><p>{project.summary}</p>
+    </section>
+    <div class="shell detail-visual"><ProjectVisual project={project} /></div>
+    <section class="shell detail-copy">
+      <div><h2>El reto</h2><p>{project.challenge}</p><h2>La solución</h2><p>{project.solution}</p>{project.outcome && <><h2>{project.concept ? 'La demostración' : 'El resultado'}</h2><p>{project.outcome}</p></>}</div>
+      <aside><h3>Tipo de solución</h3><p>{project.category}</p>{technologies.length > 0 && <><h3>Tecnologías</h3><ul>{technologies.map((item) => <li>{item}</li>)}</ul></>}<a href="/contacto" class="button">Hablemos de tu proyecto</a></aside>
+    </section>
+  </> : <section class="shell intro"><h1>Proyecto no encontrado</h1><p>Esta ficha no está disponible.</p><a class="button" href="/proyectos">Ver proyectos</a></section>}
+</Base>

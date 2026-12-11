@@ -1,0 +1,13 @@
+---
+const dots = Array.from({ length: 420 }, (_, i) => {
+  const x = i % 21, y = Math.floor(i / 21);
+  const filled = x >= 2 && x <= 8 && y >= 6 && y <= 12;
+  const outline = x >= 11 && x <= 17 && y >= 6 && y <= 12 && ([11,17].includes(x) || [6,12].includes(y));
+  const trail = y > 8 && ((x * 7 + y * 11) % 17) < Math.max(1, y - 9);
+  return filled || outline ? 'on' : trail ? 'trail' : '';
+});
+---
+<div class="bit-art" aria-hidden="true">
+  <div class="art-frame frame-tl"></div><div class="art-frame frame-br"></div>
+  <div class="art-grid">{dots.map((tone) => <i class={tone}></i>)}</div>
+</div>
